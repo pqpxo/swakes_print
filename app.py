@@ -524,7 +524,7 @@ def index():
             return "Nothing to print", 400
 
         try:
-            print_pillow_image(compose_label(elements, lw, lh))
+            print_pillow_image(compose_label(elements, lw, lh), label_size)
         except Exception as ex:
             if request.headers.get("X-Requested-With") == "XMLHttpRequest":
                 return jsonify({"status": "error", "message": str(ex)}), 500
@@ -860,7 +860,7 @@ def api_print():
     if not elements:
         return jsonify({"status": "error", "message": "No content"}), 400
 
-    print_pillow_image(compose_label(elements, lw, lh))
+    print_pillow_image(compose_label(elements, lw, lh), label_size)
     return jsonify({"status": "ok"})
 
 
